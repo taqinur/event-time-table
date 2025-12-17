@@ -5,7 +5,8 @@
     <div class="grid-container">
       
       <div class="venue-header-row">
-        <div class="time-corner-sticky"></div> @for (venue of schedulerService.venues(); track venue.id) {
+        <div class="time-corner-sticky"></div> 
+        @for (venue of schedulerService.venues(); track venue.id) {
           <div class="venue-cell-header">
             {{ venue.name }}
           </div>
@@ -16,7 +17,7 @@
         
         <div class="time-column">
           @for (slot of timeSlots(); track $index) {
-            <div class="time-label" [style.height.px]="slotHeight">
+            <div class="time-label" [style.height.px]="SLOT_HEIGHT">
               {{ slot }}
             </div>
           }
@@ -26,13 +27,16 @@
           @for (venue of schedulerService.venues(); track venue.id) {
             <div class="venue-column">
               @for (slot of timeSlots(); track $index) {
-                <div class="slot-line" [style.height.px]="slotHeight"></div>
+                <div class="slot-line" [style.height.px]="SLOT_HEIGHT"></div>
               }
 
               @for (event of getEventsForVenue(venue.id); track event.id) {
-                <div class="event-block" [ngStyle]="getEventStyle(event)">
-                  <span class="title">{{ event.title }}</span>
-                </div>
+                @if (isFirstVenueForEvent(event, venue.id)) {
+                    <div class="event-block" [ngStyle]="getEventStyle(event)">
+                        <span>{{ event.startTime | date:'shortTime' }}-{{ event.endTime | date:'shortTime' }}</span>
+                        <span>{{ event.title }}</span>
+                    </div>
+                }
               }
             </div>
           }

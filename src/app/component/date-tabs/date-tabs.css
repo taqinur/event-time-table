@@ -21,13 +21,12 @@
 
 .day-name {
   font-size: 0.7rem;
-  text-transform: uppercase;
   color: #5f6368;
   font-weight: 500;
 }
 
 .day-number {
-  font-size: 1.2rem;
+  font-size: 0.7rem;
   color: #3c4043;
 }
 ::ng-deep .mat-mdc-tab-group {

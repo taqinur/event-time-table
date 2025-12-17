@@ -1,5 +1,5 @@
 import { Injectable, signal, computed } from '@angular/core';
-import { addDays, startOfWeek } from 'date-fns';
+import { addDays, startOfWeek, startOfYear } from 'date-fns';
 
 @Injectable({ providedIn: 'root' })
 
@@ -8,8 +8,8 @@ export class DateStateService {
   selectedDate = this.selectedDateSignal.asReadonly();
 
   readonly weekDates = computed(() => {
-    const start = startOfWeek(new Date(), { weekStartsOn: 1 });
-    return Array.from({ length: 7 }, (_, i) => addDays(start, i));
+    const start = startOfYear(new Date());
+    return Array.from({ length: 1000 }, (_, i) => addDays(start, i));
   });
 
   selectDate(date: Date) {

@@ -2,13 +2,13 @@
   <mat-tab-group 
     [selectedIndex]="selectedTabIndex()"
     (selectedTabChange)="onTabChange($event)"
-    mat-stretch-tabs="true" 
-    animationDuration="0ms"> @for (date of dateService.weekDates(); track date) {
+    mat-stretch-tabs="true" > 
+    @for (date of dateService.weekDates(); track date) {
       <mat-tab>
         <ng-template mat-tab-label>
           <div class="custom-tab-label" [class.today]="isToday(date)">
             <span class="day-name">{{ date | date: 'EEEE' }}</span>
-            <span class="day-number">{{ date | date: 'yyyy-MM-dd' }}</span>
+            <span class="day-number">Date: {{ date | date: 'yyyy-MM-dd' }}</span>
           </div>
         </ng-template>
       </mat-tab>
