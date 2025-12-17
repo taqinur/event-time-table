@@ -3,6 +3,6 @@ export interface Scheduler {
   title: string;
   startTime: string;
   endTime: string;
-  venueIds: number[];
+  venueIds: string[];
   color?: string;
 }

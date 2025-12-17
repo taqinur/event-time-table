@@ -1,4 +1,4 @@
 export interface Venue {
-    id: number;
+    id: string;
     name: string;
 }

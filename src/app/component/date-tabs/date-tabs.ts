@@ -2,7 +2,7 @@ import { Component, computed, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatTabsModule, MatTabChangeEvent } from '@angular/material/tabs';
 import { isSameDay } from 'date-fns';
-import { DateStateService } from '../services/date-state';
+import { DateStateService } from '../../services/date-state';
 
 @Component({
   selector: 'app-date-tabs',

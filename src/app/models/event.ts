@@ -1,4 +1,4 @@
 export interface Event {
-    id: number;
+    id: string;
     name: string;
 }

@@ -1,0 +1,44 @@
+<div class="scheduler-wrapper">
+  
+  <div class="horizontal-scroll-viewport">
+    
+    <div class="grid-container">
+      
+      <div class="venue-header-row">
+        <div class="time-corner-sticky"></div> @for (venue of schedulerService.venues(); track venue.id) {
+          <div class="venue-cell-header">
+            {{ venue.name }}
+          </div>
+        }
+      </div>
+
+      <div class="vertical-scroll-body">
+        
+        <div class="time-column">
+          @for (slot of timeSlots(); track $index) {
+            <div class="time-label" [style.height.px]="slotHeight">
+              {{ slot }}
+            </div>
+          }
+        </div>
+
+        <div class="venue-columns">
+          @for (venue of schedulerService.venues(); track venue.id) {
+            <div class="venue-column">
+              @for (slot of timeSlots(); track $index) {
+                <div class="slot-line" [style.height.px]="slotHeight"></div>
+              }
+
+              @for (event of getEventsForVenue(venue.id); track event.id) {
+                <div class="event-block" [ngStyle]="getEventStyle(event)">
+                  <span class="title">{{ event.title }}</span>
+                </div>
+              }
+            </div>
+          }
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

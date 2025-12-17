@@ -1,0 +1,17 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+header {
+  flex-shrink: 0;
+  z-index: 1000;
+}
+
+.content-area {
+  flex-grow: 1;
+  overflow: hidden; 
+  background-color: #f8f9fa;
+}
