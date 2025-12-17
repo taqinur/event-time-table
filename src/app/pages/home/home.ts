@@ -1,7 +1,6 @@
 import { Component, computed } from '@angular/core';
 import { DateTabs } from "../../component/date-tabs/date-tabs";
 import { DateStateService } from '../../services/date-state';
-import { DatePipe } from '@angular/common';
 import { Timetable } from "../../component/timetable/timetable";
 
 @Component({
@@ -15,7 +14,6 @@ export class Home {
 
   events = computed(() => {
     const activeDate = this.dateService.selectedDate();
-    // return this.eventService.getEventsByDate(activeDate);
     return []; 
   });
 }

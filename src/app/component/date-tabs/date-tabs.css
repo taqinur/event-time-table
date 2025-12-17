@@ -49,5 +49,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 2px;
+}
+
+::ng-deep .mdc-tab--active .mdc-tab__ripple {
+  background-color: #011e44 !important;
+  opacity: 1 !important;
+}
+
+::ng-deep .mdc-tab--active {
+  border-radius: 8px 8px 0 0;
+  transition: background-color 0.2s ease;
+}
+
+::ng-deep .mdc-tab--active .day-name,
+::ng-deep .mdc-tab--active .day-number {
+  font-weight: 700;
 }
