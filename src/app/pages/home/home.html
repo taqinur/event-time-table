@@ -1,0 +1,16 @@
+<header>
+  <app-date-tabs></app-date-tabs>
+</header>
+
+<main>
+  <!-- <app-date-navigation></app-date-navigation> -->
+
+  <section class="events-list">
+    <h2>Schedule for {{ dateService.selectedDate() | date: 'longDate' }}</h2>
+    
+    @if (events().length > 0) {
+       } @else {
+      <p>No events scheduled for this day.</p>
+    }
+  </section>
+</main>
